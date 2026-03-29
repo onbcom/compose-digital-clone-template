@@ -12,9 +12,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Compose — Digital Marketing Agency",
+  title: "Advertiser.com — Paid Ads for HVAC, Plumbing & Electrical Companies",
   description:
-    "Choose success with our digital marketing agency, dedicated to delivering higher ROI that propels your business to new heights.",
+    "Stronger ad creatives, cleaner campaign setup, and ongoing management that books more qualified jobs for established HVAC, plumbing, and electrical companies.",
   icons: {
     icon: "/seo/favicon.png",
   },

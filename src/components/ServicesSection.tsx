@@ -1,45 +1,39 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { PlusIcon, MinusIcon, ArrowRightIcon } from "./icons";
+import { PlusIcon, MinusIcon } from "./icons";
 import { AnimateOnScroll } from "@/components/AnimateOnScroll";
 
 const services = [
   {
-    title: "Branding and Strategy",
+    title: "Ad Creative Development",
     description:
-      "Our Branding and Strategy services are designed to help you build a strong, cohesive brand identity and create effective strategies to connect with your target audience.",
-    defaultOpen: true,
+      "We build ad creative specific to HVAC, plumbing, and electrical — headlines, descriptions, image assets, and extensions designed to attract homeowners actively searching for your services. No generic templates. Every ad speaks to the job types and service areas that matter to your business.",
   },
   {
-    title: "Analytics and Reporting",
+    title: "Campaign Setup & Structure",
     description:
-      "We provide comprehensive analytics and reporting services to help you understand your digital performance and make data-driven decisions.",
-    defaultOpen: false,
+      "Clean campaign architecture from the start: proper account structure, keyword strategy, negative keyword lists, geo-targeting by service area, ad group segmentation by service type, conversion tracking setup, and call tracking configuration. Built to generate qualified leads, not inflate click counts.",
   },
   {
-    title: "Website Development",
+    title: "Launch Support",
     description:
-      "Our website development services create beautiful, functional websites that deliver exceptional user experiences and drive conversions.",
-    defaultOpen: false,
+      "We don't set it and forget it. During the initial launch window, we monitor performance daily — adjusting bids, pausing underperformers, refining targeting, and making sure your budget is working from day one. You get a clear launch report and know exactly where things stand.",
   },
   {
-    title: "Email Marketing",
+    title: "Ongoing Ad Management",
     description:
-      "Strategic email marketing campaigns designed to nurture leads, engage customers, and drive measurable results for your business.",
-    defaultOpen: false,
+      "Continuous campaign management including bid adjustments, budget pacing, keyword refinement, negative keyword expansion, ad rotation, and seasonal adjustments for HVAC demand cycles. Your campaigns stay aligned with your capacity and your market.",
   },
   {
-    title: "Pay-Per-Click Advertising",
+    title: "Optimization & Performance Reviews",
     description:
-      "Targeted PPC advertising campaigns that maximize your ad spend and deliver qualified traffic to your business.",
-    defaultOpen: false,
+      "Regular optimization cycles focused on reducing cost per lead, improving lead quality, and scaling what works. Monthly performance reviews cover spend, lead volume, cost per lead, conversion rates, and recommendations. No vanity metrics — just the numbers that connect to booked jobs.",
   },
   {
-    title: "Content Marketing",
+    title: "Strategic Recommendations",
     description:
-      "Compelling content marketing strategies that tell your brand story and engage your audience across all channels.",
-    defaultOpen: false,
+      "Beyond day-to-day management, we provide strategic guidance on budget allocation, new service-line campaigns, seasonal ramp planning, and competitive positioning. You get a thinking partner for your ad strategy, not just a campaign operator.",
   },
 ];
 
@@ -62,7 +56,6 @@ function AccordionContent({
       const timer = setTimeout(() => setMaxHeight("none"), 300);
       return () => clearTimeout(timer);
     } else {
-      // Force a reflow so the browser registers the current height before transitioning to 0
       setMaxHeight(`${el.scrollHeight}px`);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -79,14 +72,7 @@ function AccordionContent({
       style={{ maxHeight }}
     >
       <div className="pb-5 flex flex-col gap-4">
-        <p className="text-base leading-[1.4] text-[#595959]">{description}</p>
-        <a
-          href="#"
-          className="text-[13px] font-medium uppercase tracking-[0.03em] text-[#101010] hover:underline flex items-center gap-2"
-        >
-          More Details
-          <ArrowRightIcon className="w-3 h-3" />
-        </a>
+        <p className="text-base leading-[1.5] text-[#595959]">{description}</p>
       </div>
     </div>
   );
@@ -100,26 +86,29 @@ export default function ServicesSection() {
   }, []);
 
   return (
-    <section className="w-full flex justify-center items-center px-10 py-[100px] overflow-hidden">
+    <section id="services" className="w-full flex justify-center items-center px-10 py-[100px] overflow-hidden max-md:px-5 max-md:py-16">
       <div className="max-w-[1360px] w-full flex flex-col md:flex-row gap-10 md:gap-[100px]">
         {/* Left Column: Content */}
-        <AnimateOnScroll className="w-full md:w-[630px] flex flex-col gap-[30px] shrink-0">
+        <AnimateOnScroll className="w-full md:w-[530px] flex flex-col gap-[30px] shrink-0">
           <p className="text-[13px] font-medium uppercase tracking-[0.03em] text-[#101010]">
-            Our services
+            What We Do
           </p>
-          <h2 className="text-[42px] font-medium leading-[1.2] text-[#101010]">
-            Empowering Clients to Embrace Transformation
+          <h2 className="text-[42px] font-medium leading-[1.2] text-[#101010] max-md:text-[28px]">
+            Focused Ad Execution for Trades That Book Jobs
           </h2>
-          <p className="text-base leading-[1.4] text-[#595959]">
-            We harness creativity and technical expertise to help brands evolve,
-            thrive, and redefine their presence both commercially and culturally.
+          <p className="text-base leading-[1.5] text-[#595959]">
+            We run paid advertising for HVAC, plumbing, and electrical companies.
+            Not SEO. Not social media management. Not website redesigns. Paid ads
+            — built, launched, managed, and optimized to generate the qualified
+            calls and form submissions that turn into booked work.
           </p>
           <div className="flex flex-col gap-2 mt-4">
             <p className="text-base text-[#101010] font-medium">
-              Our greatest asset is the trust of our clients.
+              This is not broad marketing outsourcing.
             </p>
-            <p className="text-base text-[#101010] font-medium">
-              Our true success is measured by theirs.
+            <p className="text-[14px] text-[#595959] leading-[1.5]">
+              It&apos;s a productized, specialist ad service for three trades that
+              we know inside out.
             </p>
           </div>
         </AnimateOnScroll>
@@ -133,22 +122,19 @@ export default function ServicesSection() {
                 index === services.length - 1 ? " border-b" : ""
               }`}
             >
-              {/* Header row */}
               <div
                 className="flex justify-between items-center py-5"
                 onClick={() => toggle(index)}
               >
-                <h3 className="text-[24px] font-medium text-[#101010]">
+                <h3 className="text-[20px] font-medium text-[#101010] max-md:text-[18px]">
                   {service.title}
                 </h3>
                 {openIndex === index ? (
-                  <MinusIcon className="w-5 h-5 text-[#101010]" />
+                  <MinusIcon className="w-5 h-5 text-[#101010] shrink-0 ml-4" />
                 ) : (
-                  <PlusIcon className="w-5 h-5 text-[#101010]" />
+                  <PlusIcon className="w-5 h-5 text-[#101010] shrink-0 ml-4" />
                 )}
               </div>
-
-              {/* Expandable content */}
               <AccordionContent
                 isExpanded={openIndex === index}
                 description={service.description}

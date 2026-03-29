@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRightIcon } from "./icons";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
+  { label: "Services", href: "#services" },
+  { label: "Plans", href: "#plans" },
+  { label: "Process", href: "#process" },
+  { label: "Who It's For", href: "#fit" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function Header() {
@@ -20,21 +19,21 @@ export function Header() {
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
+    if (href.startsWith("#")) return false;
     return pathname.startsWith(href);
   }
 
   return (
     <header className="sticky top-0 z-50 w-full flex justify-center items-start pt-5">
-      <div className="max-w-[1360px] w-full px-10 flex items-center justify-between">
+      <div className="max-w-[1360px] w-full px-10 flex items-center justify-between max-md:px-5">
         {/* Logo */}
-        <a href="/">
-          <Image
-            src="/images/logo.svg"
-            alt="Compose"
-            width={127}
-            height={40}
-            priority
-          />
+        <a href="/" className="flex items-center gap-0 shrink-0">
+          <span className="text-[20px] font-bold tracking-[-0.02em] text-[#101010]">
+            Advertiser
+          </span>
+          <span className="text-[20px] font-bold tracking-[-0.02em] text-[#b3ff00]">
+            .com
+          </span>
         </a>
 
         {/* Desktop pill nav */}
@@ -58,13 +57,13 @@ export function Header() {
         {/* Desktop action area */}
         <div className="hidden md:flex items-center gap-1.5">
           <a
-            href="/contact"
+            href="#contact"
             className="px-[18px] py-2.5 rounded-full border border-border-light text-sm font-medium text-text-primary hover:bg-black/5 transition-colors duration-200"
           >
-            Contact Us
+            Book a Strategy Call
           </a>
           <a
-            href="/contact"
+            href="#contact"
             className="w-10 h-10 rounded-full bg-nav-active flex items-center justify-center transition-colors duration-200 hover:bg-[#a3e600]"
           >
             <ArrowUpRightIcon className="w-4 h-4 text-text-primary" />
@@ -97,30 +96,28 @@ export function Header() {
       {/* Mobile dropdown overlay */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-page border-b border-border-light shadow-lg">
-          <nav className="flex flex-col px-10 py-6 gap-1">
+          <nav className="flex flex-col px-10 py-6 gap-1 max-md:px-5">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className={cn(
-                  "rounded-xl px-4 py-3 text-sm font-medium text-text-primary transition-colors duration-200",
-                  isActive(link.href)
-                    ? "bg-nav-active"
-                    : "bg-transparent hover:bg-black/5"
-                )}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-4 py-3 text-sm font-medium text-text-primary transition-colors duration-200 bg-transparent hover:bg-black/5"
               >
                 {link.label}
               </a>
             ))}
             <div className="mt-4 pt-4 border-t border-border-light flex items-center gap-2">
               <a
-                href="/contact"
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 text-center px-[18px] py-2.5 rounded-full border border-border-light text-sm font-medium text-text-primary hover:bg-black/5 transition-colors duration-200"
               >
-                Contact Us
+                Book a Strategy Call
               </a>
               <a
-                href="/contact"
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-10 h-10 rounded-full bg-nav-active flex items-center justify-center shrink-0 transition-colors duration-200 hover:bg-[#a3e600]"
               >
                 <ArrowUpRightIcon className="w-4 h-4 text-text-primary" />
